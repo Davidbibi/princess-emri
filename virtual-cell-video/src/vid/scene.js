@@ -156,7 +156,7 @@ function dish(x,y,R,t,lit){g.save();glow(x,y,R*1.7,C.amber,.3*lit);g.beginPath()
 // cost tree
 const TR=(()=>{const r=rng(29),B=[];const go=(x,y,d,sp,main)=>{if(d==5)return;const n=main?3:(r()<.55?2:1);for(let i=0;i<n;i++){const mn=main&&i==1,nx=x+220,ny=y+(main?(i-1)*sp:(i-(n-1)/2)*sp)+(mn?(r()-.5)*50:(r()-.5)*24);const dead=!mn&&(d>=3||r()<.42);B.push({x,y,nx,ny,d,main:mn,dead,o:r()});if(!dead)go(nx,ny,d+1,sp*.52,mn)}};go(690,540,0,235,true);return B})();
 function cost(t){head('Cost',t,T.cost-.05);const f=(t-T.cost)/1.5*5;
- const end=T.less+.9;TR.forEach(b=>{const u=ss(f-b.d);if(u<=0)return;const cut=b.main?0:ramp(t,mix(T.f1,end-.5,b.o*.9),.55),c=b.main?mc(C.teal,C.amber,ramp(t,T.f2,1)):C.dim;const a=(1-cut*.93);if(a<.02)return;
+ const end=T.less+.9;TR.forEach(b=>{const u=ss(f-b.d);if(u<=0)return;const cut=b.main?0:ramp(t,mix(T.f1,end-.5,(4-b.d)*.19+b.o*.12),.55),c=b.main?mc(C.teal,C.amber,ramp(t,T.f2,1)):C.dim;const a=(1-cut*.93);if(a<.02)return;
   g.strokeStyle=rgba(b.main?c:[120,160,170],a*(b.main?1:.75));g.lineWidth=b.main?mix(5,9,ramp(t,T.f1,1.5)):4;g.lineCap='round';g.beginPath();const ex=mix(b.x,b.nx,u);for(let i=0;i<=16;i++){const v=i/16*u,x=mix(b.x,b.nx,v),y=mix(b.y,b.ny,ss(v));g[i?'lineTo':'moveTo'](x,y)}g.stroke();
   if(u>.95){if(b.dead){const s=11;g.globalAlpha=a;line(b.nx-s,b.ny-s,b.nx+s,b.ny+s,C.coral,1,5);line(b.nx+s,b.ny-s,b.nx-s,b.ny+s,C.coral,1,5);g.globalAlpha=1}else{if(b.main)glow(b.nx,b.ny,46,c,.7);dot(b.nx,b.ny,b.main?13:8,b.main?mc(c,[255,255,255],.3):C.dim,a)}}});
  cell(690,540,44,t,{});const m=TR.filter(b=>b.main).pop(),w=ramp(t,T.less,.7);if(w>0){const q=(t*.9)%1;g.strokeStyle=rgba(C.amber,(1-q)*w);g.lineWidth=4;g.beginPath();g.arc(m.nx,m.ny,18+60*q,0,TAU);g.stroke()}}
